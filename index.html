@@ -8,9 +8,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐉</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--ac:#0f7f6e;--bg:#0f1a17;--tx:#e8f0ec;--r:14px;--bt:#fff;--cd:#172622}
+:root{--ac:#00bda0;--bg:#72b1a0;--tx:#e8f0ec;--r:14px;--bt:#fff;--cd:#172622}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:#0f1a17;color:var(--tx);line-height:1.8}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:#72b1a0;color:var(--tx);line-height:1.8}
 img{max-width:100%;height:auto;border-radius:var(--r);display:block}a{color:var(--ac)}
 .c{max-width:960px;margin:auto;padding:44px 20px}.nar{max-width:520px}
 h1{font-size:clamp(32px,6vw,56px);line-height:1.2;margin:0 0 12px}h2{font-size:28px;margin:0 0 16px}h3{margin:6px 0}
@@ -60,7 +60,12 @@ body.animbg{background:linear-gradient(120deg,var(--bg),color-mix(in srgb,var(--
 </style>
 </head>
 <body>
-
+<header class="nv" id="b1"><b>موقعي</b><nav><a href="#b1">الرئيسية</a><a href="#b2">خدماتي</a><a href="#b4">تواصل</a></nav></header>
+<section class="hero" id="b2"><div class="c"><h1>أهلًا بيك في موقعي</h1><p>هنا بتلاقي كل اللي بقدمه في مكان واحد.</p><a class="bt" href="#b2">ابدأ دلوقتي</a></div></section>
+<section class="c" id="b3"><h2>ليه تختارنا؟</h2><div class="gd"><div class="cd"><div class="ic">⚡</div><h3>سريع</h3><p>بنسلّم في وقت قياسي</p></div><div class="cd"><div class="ic">💎</div><h3>جودة</h3><p>شغل متقن لآخر تفصيلة</p></div><div class="cd"><div class="ic">💬</div><h3>دعم</h3><p>معاك في أي وقت</p></div></div></section>
+<section class="c" id="b4"><h2>شاهد الفيديو</h2><div class="vd"><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen loading="lazy"></iframe></div></section>
+<section class="c nar" id="b5"><h2>تواصل معانا</h2><form action="https://formsubmit.co/you@example.com" method="POST"><input name="name" placeholder="الاسم" required><input name="email" type="email" placeholder="الإيميل" required><textarea name="message" placeholder="رسالتك" required></textarea><button class="bt wide">إرسال</button></form></section>
+<footer id="b6"><p>© 2026 جميع الحقوق محفوظة</p><nav><a href="https://facebook.com">فيسبوك</a></nav></footer>
 <script>
 document.querySelectorAll('[data-tb]').forEach(w=>{w.addEventListener('click',ev=>{const b=ev.target.closest('[data-tbn]');if(!b)return;const j=b.dataset.tbn;w.querySelectorAll('.tbb').forEach((x,k)=>x.classList.toggle('on',String(k)===j));w.querySelectorAll('.tbp').forEach((x,k)=>x.classList.toggle('on',String(k)===j))})});
 document.querySelectorAll('[data-cd]').forEach(w=>{const end=new Date(w.dataset.cd).getTime();function tick(){const diff=end-Date.now();if(isNaN(end)||diff<=0){w.querySelectorAll('b').forEach(x=>x.textContent='0');return}const dd=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60,ss=Math.floor(diff/1e3)%60;w.querySelector('[data-u=d]').textContent=dd;w.querySelector('[data-u=h]').textContent=hh;w.querySelector('[data-u=m]').textContent=mm;w.querySelector('[data-u=s]').textContent=ss;setTimeout(tick,1000)}tick()});
