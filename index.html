@@ -1,74 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>موقعي</title>
-<meta name="description" content="موقع مصنوع بواسطة Wyvern Forge">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐉</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--ac:#00bda0;--bg:#72b1a0;--tx:#e8f0ec;--r:14px;--bt:#fff;--cd:#172622}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:#72b1a0;color:var(--tx);line-height:1.8}
-img{max-width:100%;height:auto;border-radius:var(--r);display:block}a{color:var(--ac)}
-.c{max-width:960px;margin:auto;padding:44px 20px}.nar{max-width:520px}
-h1{font-size:clamp(32px,6vw,56px);line-height:1.2;margin:0 0 12px}h2{font-size:28px;margin:0 0 16px}h3{margin:6px 0}
-.bt{display:inline-block;background:var(--ac);color:var(--bt);padding:12px 26px;border-radius:var(--r);text-decoration:none;font-weight:700;border:0;cursor:pointer;font:inherit;font-weight:700}
-.wide{display:block;width:100%;text-align:center;margin-bottom:10px}
-.nv,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px}
-.nv{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--cd)}
-nav a{margin-inline-start:16px;color:var(--tx);text-decoration:none}
-.hero{min-height:72vh;display:grid;place-items:center;text-align:center;background-size:cover;background-position:center}
-.hero p{font-size:19px;opacity:.85;max-width:560px;margin:0 auto 22px}
-.hero:has(+*)[style] h1,.hero[style] p{color:#fff}
-.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.gl img{width:100%;aspect-ratio:1;object-fit:cover}
-.gd{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.cd{background:var(--cd);padding:20px;border-radius:var(--r)}.cd p{margin:0;opacity:.8}.ic{font-size:30px}
-.ad{border:1px dashed color-mix(in srgb,var(--tx) 30%,transparent);border-radius:var(--r);padding:10px;text-align:center}.ad small{display:block;opacity:.6;margin-bottom:6px}
-.vd{aspect-ratio:16/9}.vd iframe{width:100%;height:100%;border:0;border-radius:var(--r)}
-figure{margin:auto}figcaption{text-align:center;opacity:.7;margin-top:8px}
-form{display:grid;gap:10px}input,textarea{padding:12px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--tx) 25%,transparent);background:var(--cd);color:var(--tx);font:inherit}
-footer{border-top:1px solid var(--cd);opacity:.85}
-.tbh{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.tbb{padding:10px 18px;border:0;background:var(--cd);color:var(--tx);border-radius:999px;cursor:pointer;font:inherit;opacity:.6}
-.tbb.on{opacity:1;background:var(--ac);color:var(--bt)}
-.tb-line .tbh{border-bottom:2px solid var(--cd);gap:0}.tb-line .tbb{background:none;border-radius:0;padding:10px 18px;border-bottom:3px solid transparent}.tb-line .tbb.on{border-color:var(--ac);color:var(--ac);background:none}
-.tb-vert{display:flex;gap:16px}.tb-vert .tbh{flex-direction:column}.tb-vert .tbc{flex:1}
-.tbp{display:none;animation:fadeIn .35s ease}.tbp.on{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.faqd{background:var(--cd);border-radius:var(--r);padding:14px 18px;margin-bottom:10px}
-.faqd summary{cursor:pointer;font-weight:700}.faqd p{margin:10px 0 0;opacity:.85}
-.pc{text-align:center}.pc .pr{font-size:26px;font-weight:800;color:var(--ac);margin:8px 0}
-.pc ul{list-style:none;padding:0;margin:0 0 16px;opacity:.85}.pc li{padding:4px 0}
-.cdn{display:flex;gap:14px;justify-content:center;text-align:center;flex-wrap:wrap}
-.cdn div{background:var(--cd);border-radius:var(--r);padding:14px 18px;min-width:70px}
-.cdn b{display:block;font-size:26px}.cdn small{opacity:.6}
-.st{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;text-align:center}
-.st b{display:block;font-size:34px;color:var(--ac)}.st span{opacity:.75}
-.tm p{opacity:.9}
-.soc{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.soc a{font-size:24px;text-decoration:none;background:var(--cd);width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
-.ctab{font-size:19px;padding:16px 38px}
-@keyframes ctaPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 50%,transparent)}50%{transform:scale(1.06);box-shadow:0 0 0 14px transparent}}
-@keyframes ctaGlow{0%,100%{box-shadow:0 0 6px color-mix(in srgb,var(--ac) 60%,transparent)}50%{box-shadow:0 0 28px 6px color-mix(in srgb,var(--ac) 80%,transparent)}}
-@keyframes ctaShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
-@keyframes ctaGrow{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-.ctaPulse{animation:ctaPulse 1.8s ease-in-out infinite}.ctaGlow{animation:ctaGlow 1.8s ease-in-out infinite}.ctaShake{animation:ctaShake 2.2s ease-in-out infinite}.ctaGrow{animation:ctaGrow 1.4s ease-in-out infinite}
-@keyframes bgShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-body.animbg{background:linear-gradient(120deg,var(--bg),color-mix(in srgb,var(--ac) 30%,var(--bg)),var(--bg));background-size:220% 220%;animation:bgShift 14s ease infinite}
-</style>
-</head>
-<body>
-<header class="nv" id="b1"><b>موقعي</b><nav><a href="#b1">الرئيسية</a><a href="#b2">خدماتي</a><a href="#b4">تواصل</a></nav></header>
-<section class="hero" id="b2"><div class="c"><h1>أهلًا بيك في موقعي</h1><p>هنا بتلاقي كل اللي بقدمه في مكان واحد.</p><a class="bt" href="#b2">ابدأ دلوقتي</a></div></section>
-<section class="c" id="b3"><h2>ليه تختارنا؟</h2><div class="gd"><div class="cd"><div class="ic">⚡</div><h3>سريع</h3><p>بنسلّم في وقت قياسي</p></div><div class="cd"><div class="ic">💎</div><h3>جودة</h3><p>شغل متقن لآخر تفصيلة</p></div><div class="cd"><div class="ic">💬</div><h3>دعم</h3><p>معاك في أي وقت</p></div></div></section>
-<section class="c" id="b4"><h2>شاهد الفيديو</h2><div class="vd"><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen loading="lazy"></iframe></div></section>
-<section class="c nar" id="b5"><h2>تواصل معانا</h2><form action="https://formsubmit.co/you@example.com" method="POST"><input name="name" placeholder="الاسم" required><input name="email" type="email" placeholder="الإيميل" required><textarea name="message" placeholder="رسالتك" required></textarea><button class="bt wide">إرسال</button></form></section>
-<footer id="b6"><p>© 2026 جميع الحقوق محفوظة</p><nav><a href="https://facebook.com">فيسبوك</a></nav></footer>
-<script>
-document.querySelectorAll('[data-tb]').forEach(w=>{w.addEventListener('click',ev=>{const b=ev.target.closest('[data-tbn]');if(!b)return;const j=b.dataset.tbn;w.querySelectorAll('.tbb').forEach((x,k)=>x.classList.toggle('on',String(k)===j));w.querySelectorAll('.tbp').forEach((x,k)=>x.classList.toggle('on',String(k)===j))})});
-document.querySelectorAll('[data-cd]').forEach(w=>{const end=new Date(w.dataset.cd).getTime();function tick(){const diff=end-Date.now();if(isNaN(end)||diff<=0){w.querySelectorAll('b').forEach(x=>x.textContent='0');return}const dd=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60,ss=Math.floor(diff/1e3)%60;w.querySelector('[data-u=d]').textContent=dd;w.querySelector('[data-u=h]').textContent=hh;w.querySelector('[data-u=m]').textContent=mm;w.querySelector('[data-u=s]').textContent=ss;setTimeout(tick,1000)}tick()});
-</script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مضمار الأبطال 3D</title>
+    <meta name="description" content="لعبة تحدي مضمار عوائق ثلاثية الأبعاد" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-root">
+      <div class="hud">
+        <div class="hud-panel">
+          <strong>مضمار الأبطال 3D</strong>
+          <span>النقاط: <span id="hud-score" class="hud-value">0</span></span>
+          <span>الصحة: <span id="hud-health" class="hud-value hud-health">100%</span></span>
+        </div>
+      </div>
+      <canvas id="game-canvas"></canvas>
+      <div class="controls-hint">التحكم: الأسهم أو WASD للحركة · المسافة (Space) للقفز</div>
+      <div id="game-overlay" class="overlay">
+        <h2 id="overlay-title">انتهت المرحلة</h2>
+        <p id="overlay-sub"></p>
+        <button id="restart-btn" type="button">إعادة اللعب</button>
+      </div>
+    </div>
+    <script src="game.js"></script>
+  </body>
 </html>
