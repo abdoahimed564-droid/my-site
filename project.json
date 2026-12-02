@@ -1,0 +1,786 @@
+{
+  "id": "proj3d_ha8d9xp",
+  "name": "مضمار الأبطال 3D",
+  "description": "لعبة تحدي مضمار عوائق ثلاثية الأبعاد",
+  "mode": "3d",
+  "activeSceneId": "scene_3d_arena",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-02T15:08:55.739Z",
+  "scenes": [
+    {
+      "id": "scene_3d_arena",
+      "name": "المضمار الرئيسي 3D",
+      "settings": {
+        "gravity": 22,
+        "backgroundColor": "#0c1322",
+        "fogColor": "#0c1322",
+        "fogDensity": 0.018,
+        "ambientIntensity": 0.75,
+        "sunIntensity": 1.65,
+        "cameraMode": "follow",
+        "physics2DMode": "platformer",
+        "gridSnap": true,
+        "gridSize": 1,
+        "showGrid": true
+      },
+      "entities": [
+        {
+          "id": "ent_player_3d",
+          "name": "المركبة الكروية",
+          "kind": "player",
+          "visible": true,
+          "locked": false,
+          "position": {
+            "x": 0,
+            "y": 1.8,
+            "z": 7
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "material": {
+            "color": "#38bdf8",
+            "roughness": 0.22,
+            "metalness": 0.72,
+            "opacity": 1
+          },
+          "physics": {
+            "enabled": true,
+            "bodyType": "dynamic",
+            "collider": "sphere",
+            "mass": 1,
+            "friction": 0.85,
+            "restitution": 0.2,
+            "useGravity": true
+          },
+          "gameplay": {
+            "tag": "player",
+            "isPlayer": true,
+            "moveSpeed": 8.5,
+            "jumpForce": 9.5,
+            "pointsValue": 0,
+            "damageValue": 0
+          },
+          "logicBlocks": [],
+          "script": "function onStart(ctx) {\n  ctx.log('انطلق في المضمار الثلاثي الأبعاد واجمع الجواهر الذهبية!');\n}"
+        },
+        {
+          "id": "ent_start_deck",
+          "name": "ساحة الانطلاق",
+          "kind": "platform",
+          "visible": true,
+          "locked": false,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 6
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 9,
+            "y": 0.8,
+            "z": 8
+          },
+          "material": {
+            "color": "#1e293b",
+            "roughness": 0.7,
+            "metalness": 0.25,
+            "opacity": 1
+          },
+          "physics": {
+            "enabled": true,
+            "bodyType": "static",
+            "collider": "box",
+            "mass": 0,
+            "friction": 0.85,
+            "restitution": 0,
+            "useGravity": false
+          },
+          "gameplay": {
+            "tag": "ground",
+            "isPlayer": false,
+            "moveSpeed": 0,
+            "jumpForce": 0,
+            "pointsValue": 0,
+            "damageValue": 0
+          },
+          "logicBlocks": [],
+          "script": ""
+        },
+        {
+          "id": "ent_bridge_3d",
+          "name": "الجسر الأوسط",
+          "kind": "platform",
+          "visible": true,
+          "locked": false,
+          "position": {
+            "x": 0,
+            "y": 0.3,
+            "z": -2.5
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 4.5,
+            "y": 0.7,
+            "z": 8
+          },
+          "material": {
+            "color": "#334155",
+            "roughness": 0.65,
+            "metalness": 0.3,
+            "opacity": 1
+          },
+          "physics": {
+            "enabled": true,
+            "bodyType": "static",
+            "collider": "box",
+            "mass": 0,
+            "friction": 0.85,
+            "restitution": 0,
+            "useGravity": false
+          },
+          "gameplay": {
+            "tag": "ground",
+            "isPlayer": false,
+            "moveSpeed": 0,
+            "jumpForce": 0,
+            "pointsValue": 0,
+            "damageValue": 0
+          },
+          "logicBlocks": [],
+          "script": ""
+        },
+        {
+          "id": "ent_moving_plat_3d",
+          "name": "المنصة العائمة المتحركة",
+          "kind": "platform",
+          "visible": true,
+          "locked": false,
+          "position": {
+            "x": 0,
+            "y": 0.2,
+            "z": -10.5
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 3.1,
+            "y": 0.65,
+            "z": 2.5
+          },
+          "material": {
+            "color": "#0284c7",
+            "roughness": 0.35,
+            "metalness": 0.5,
+            "opacity": 1
+          },
+          "physics": {
+            "enabled": true,
+            "bodyType": "kinematic",
+            "collider": "box",
+            "mass": 0,
+            "friction": 0.9,
+            "restitution": 0,
+            "useGravity": false
+          },
+          "gameplay": {
+            "tag": "ground",
+            "isPlayer": false,
+            "moveSpeed": 0,
+            "jumpForce": 0,
+            "pointsValue": 0,
+            "damageValue": 0,
+            "patrolAxis": "x",
+            "patrolRange": 2.4,
+            "patrolSpeed": 1.5
+          },
+          "logicBlocks": [],
+          "script": ""
+        },
+        {
+          "id": "ent_finish_deck",
+          "name": "منصة النهاية",
+          "kind": "platform",
+          "visible": true,
+          "locked": false,
+          "position": {
+            "x": 0,
+            "y": 1,
+            "z": -18.5
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 8,
+            "y": 0.8,
+            "z": 7
+          },
+          "material": {
+            "color": "#1e293b",
+            "roughness": 0.65,
+            "metalness": 0.25,
+            "opacity": 1
+          },
+          "physics": {
+            "enabled": true,
+            "bodyType": "static",
+            "collider": "box",
+            "mass": 0,
+            "friction": 0.85,
+            "restitution": 0,
+            "useGravity": false
+          },
+          "gameplay": {
+            "tag": "ground",
+            "isPlayer": false,
+            "moveSpeed": 0,
+            "jumpForce": 0,
+            "pointsValue": 0,
+            "damageValue": 0
+          },
+          "logicBlocks": [],
+          "script": ""
+        },
+        {
+          "id": "ent_hazard_3d_1",
+          "name": "العائق الدوّار",
+          "kind": "hazard",
+          "visible": true,
+          "locked": false,
+          "position": {
+            "x": 0,
+            "y": 1.4,
+            "z": -2.5
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.1,
+            "y": 1.1,
+            "z": 1.1
+          },
+          "material": {
+            "color": "#ef4444",
+            "roughness": 0.25,
+            "metalness": 0.6,
+            "opacity": 1,
+            "emissive": "#dc2626",
+            "emissiveIntensity": 0.5
+          },
+          "physics": {
+            "enabled": true,
+            "bodyType": "kinematic",
+            "collider": "box",
+            "mass": 0,
+            "friction": 0.4,
+            "restitution": 0.5,
+            "useGravity": false
+          },
+          "gameplay": {
+            "tag": "hazard",
+            "isPlayer": false,
+            "moveSpeed": 0,
+            "jumpForce": 0,
+            "pointsValue": 0,
+            "damageValue": 30,
+            "patrolAxis": "x",
+            "patrolRange": 1.6,
+            "patrolSpeed": 2.4
+          },
+          "logicBlocks": [],
+          "script": ""
+        },
+        {
+          "id": "gem3d_s7y4huv",
+          "name": "جوهرة الانطلاق",
+          "kind": "collectible",
+          "visible": true,
+          "locked": false,
+          "position": {
+            "x": 0.02,
+            "y": 1.37,
+            "z": 3.22
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.9,
+            "y": 0.9,
+            "z": 0.9
+          },
+          "material": {
+            "color": "#fbbf24",
+            "roughness": 0.15,
+            "metalness": 0.9,
+            "opacity": 1,
+            "emissive": "#f59e0b",
+            "emissiveIntensity": 0.45
+          },
+          "physics": {
+            "enabled": true,
+            "bodyType": "kinematic",
+            "collider": "sphere",
+            "mass": 0,
+            "friction": 0,
+            "restitution": 0,
+            "useGravity": false
+          },
+          "gameplay": {
+            "tag": "collectible",
+            "isPlayer": false,
+            "moveSpeed": 0,
+            "jumpForce": 0,
+            "pointsValue": 10,
+            "damageValue": 0,
+            "patrolAxis": "y",
+            "patrolRange": 0.25,
+            "patrolSpeed": 2.6
+          },
+          "logicBlocks": [
+            {
+              "id": "blk_kf2xaov",
+              "enabled": true,
+              "trigger": "onUpdate",
+              "action": "rotate",
+              "actionParams": {
+                "x": 0,
+                "y": 2.2,
+                "z": 0
+              }
+            },
+            {
+              "id": "blk_2a7gswl",
+              "enabled": true,
+              "trigger": "onCollide",
+              "triggerTargetTag": "player",
+              "action": "addScore",
+              "actionParams": {
+                "value": 10
+              }
+            },
+            {
+              "id": "blk_kygt7m0",
+              "enabled": true,
+              "trigger": "onCollide",
+              "triggerTargetTag": "player",
+              "action": "playSound",
+              "actionParams": {
+                "sound": "coin"
+              }
+            },
+            {
+              "id": "blk_pbi4vsj",
+              "enabled": true,
+              "trigger": "onCollide",
+              "triggerTargetTag": "player",
+              "action": "destroySelf",
+              "actionParams": {}
+            }
+          ],
+          "script": ""
+        },
+        {
+          "id": "gem3d_2g7iidi",
+          "name": "جوهرة الجسر 1",
+          "kind": "collectible",
+          "visible": true,
+          "locked": false,
+          "position": {
+            "x": -1.2,
+            "y": 1.6,
+            "z": -0.5
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.9,
+            "y": 0.9,
+            "z": 0.9
+          },
+          "material": {
+            "color": "#fbbf24",
+            "roughness": 0.15,
+            "metalness": 0.9,
+            "opacity": 1,
+            "emissive": "#f59e0b",
+            "emissiveIntensity": 0.45
+          },
+          "physics": {
+            "enabled": true,
+            "bodyType": "kinematic",
+            "collider": "sphere",
+            "mass": 0,
+            "friction": 0,
+            "restitution": 0,
+            "useGravity": false
+          },
+          "gameplay": {
+            "tag": "collectible",
+            "isPlayer": false,
+            "moveSpeed": 0,
+            "jumpForce": 0,
+            "pointsValue": 10,
+            "damageValue": 0,
+            "patrolAxis": "y",
+            "patrolRange": 0.25,
+            "patrolSpeed": 2.6
+          },
+          "logicBlocks": [
+            {
+              "id": "blk_fluocdw",
+              "enabled": true,
+              "trigger": "onUpdate",
+              "action": "rotate",
+              "actionParams": {
+                "x": 0,
+                "y": 2.2,
+                "z": 0
+              }
+            },
+            {
+              "id": "blk_evtw0pb",
+              "enabled": true,
+              "trigger": "onCollide",
+              "triggerTargetTag": "player",
+              "action": "addScore",
+              "actionParams": {
+                "value": 10
+              }
+            },
+            {
+              "id": "blk_ko8pcvl",
+              "enabled": true,
+              "trigger": "onCollide",
+              "triggerTargetTag": "player",
+              "action": "playSound",
+              "actionParams": {
+                "sound": "coin"
+              }
+            },
+            {
+              "id": "blk_05xysa1",
+              "enabled": true,
+              "trigger": "onCollide",
+              "triggerTargetTag": "player",
+              "action": "destroySelf",
+              "actionParams": {}
+            }
+          ],
+          "script": ""
+        },
+        {
+          "id": "gem3d_2g4lxgx",
+          "name": "جوهرة الجسر 2",
+          "kind": "collectible",
+          "visible": true,
+          "locked": false,
+          "position": {
+            "x": 1.2,
+            "y": 1.6,
+            "z": -4.5
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.9,
+            "y": 0.9,
+            "z": 0.9
+          },
+          "material": {
+            "color": "#fbbf24",
+            "roughness": 0.15,
+            "metalness": 0.9,
+            "opacity": 1,
+            "emissive": "#f59e0b",
+            "emissiveIntensity": 0.45
+          },
+          "physics": {
+            "enabled": true,
+            "bodyType": "kinematic",
+            "collider": "sphere",
+            "mass": 0,
+            "friction": 0,
+            "restitution": 0,
+            "useGravity": false
+          },
+          "gameplay": {
+            "tag": "collectible",
+            "isPlayer": false,
+            "moveSpeed": 0,
+            "jumpForce": 0,
+            "pointsValue": 10,
+            "damageValue": 0,
+            "patrolAxis": "y",
+            "patrolRange": 0.25,
+            "patrolSpeed": 2.6
+          },
+          "logicBlocks": [
+            {
+              "id": "blk_ly4cgjx",
+              "enabled": true,
+              "trigger": "onUpdate",
+              "action": "rotate",
+              "actionParams": {
+                "x": 0,
+                "y": 2.2,
+                "z": 0
+              }
+            },
+            {
+              "id": "blk_2y883cc",
+              "enabled": true,
+              "trigger": "onCollide",
+              "triggerTargetTag": "player",
+              "action": "addScore",
+              "actionParams": {
+                "value": 10
+              }
+            },
+            {
+              "id": "blk_vhr2odf",
+              "enabled": true,
+              "trigger": "onCollide",
+              "triggerTargetTag": "player",
+              "action": "playSound",
+              "actionParams": {
+                "sound": "coin"
+              }
+            },
+            {
+              "id": "blk_ypmk3cz",
+              "enabled": true,
+              "trigger": "onCollide",
+              "triggerTargetTag": "player",
+              "action": "destroySelf",
+              "actionParams": {}
+            }
+          ],
+          "script": ""
+        },
+        {
+          "id": "gem3d_11e4ep9",
+          "name": "جوهرة العبور",
+          "kind": "collectible",
+          "visible": true,
+          "locked": false,
+          "position": {
+            "x": 0,
+            "y": 2.1,
+            "z": -10.5
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.9,
+            "y": 0.9,
+            "z": 0.9
+          },
+          "material": {
+            "color": "#fbbf24",
+            "roughness": 0.15,
+            "metalness": 0.9,
+            "opacity": 1,
+            "emissive": "#f59e0b",
+            "emissiveIntensity": 0.45
+          },
+          "physics": {
+            "enabled": true,
+            "bodyType": "kinematic",
+            "collider": "sphere",
+            "mass": 0,
+            "friction": 0,
+            "restitution": 0,
+            "useGravity": false
+          },
+          "gameplay": {
+            "tag": "collectible",
+            "isPlayer": false,
+            "moveSpeed": 0,
+            "jumpForce": 0,
+            "pointsValue": 10,
+            "damageValue": 0,
+            "patrolAxis": "y",
+            "patrolRange": 0.25,
+            "patrolSpeed": 2.6
+          },
+          "logicBlocks": [
+            {
+              "id": "blk_ohjcgc8",
+              "enabled": true,
+              "trigger": "onUpdate",
+              "action": "rotate",
+              "actionParams": {
+                "x": 0,
+                "y": 2.2,
+                "z": 0
+              }
+            },
+            {
+              "id": "blk_wty50jo",
+              "enabled": true,
+              "trigger": "onCollide",
+              "triggerTargetTag": "player",
+              "action": "addScore",
+              "actionParams": {
+                "value": 10
+              }
+            },
+            {
+              "id": "blk_ofnm9bz",
+              "enabled": true,
+              "trigger": "onCollide",
+              "triggerTargetTag": "player",
+              "action": "playSound",
+              "actionParams": {
+                "sound": "coin"
+              }
+            },
+            {
+              "id": "blk_enow44g",
+              "enabled": true,
+              "trigger": "onCollide",
+              "triggerTargetTag": "player",
+              "action": "destroySelf",
+              "actionParams": {}
+            }
+          ],
+          "script": ""
+        },
+        {
+          "id": "ent_goal_3d",
+          "name": "بوابة النصر 3D",
+          "kind": "goal",
+          "visible": true,
+          "locked": false,
+          "position": {
+            "x": 0,
+            "y": 2.7,
+            "z": -20.2
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.8,
+            "y": 2.5,
+            "z": 1.2
+          },
+          "material": {
+            "color": "#10b981",
+            "roughness": 0.18,
+            "metalness": 0.75,
+            "opacity": 1,
+            "emissive": "#10b981",
+            "emissiveIntensity": 0.6
+          },
+          "physics": {
+            "enabled": true,
+            "bodyType": "kinematic",
+            "collider": "box",
+            "mass": 0,
+            "friction": 0,
+            "restitution": 0,
+            "useGravity": false
+          },
+          "gameplay": {
+            "tag": "goal",
+            "isPlayer": false,
+            "moveSpeed": 0,
+            "jumpForce": 0,
+            "pointsValue": 50,
+            "damageValue": 0
+          },
+          "logicBlocks": [],
+          "script": ""
+        },
+        {
+          "id": "ent_light_accent",
+          "name": "إضاءة البوابة",
+          "kind": "light",
+          "visible": true,
+          "locked": false,
+          "position": {
+            "x": 0,
+            "y": 4.5,
+            "z": -19
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "material": {
+            "color": "#34d399",
+            "roughness": 0.1,
+            "metalness": 0,
+            "opacity": 1,
+            "emissive": "#10b981",
+            "emissiveIntensity": 1.6
+          },
+          "physics": {
+            "enabled": false,
+            "bodyType": "static",
+            "collider": "sphere",
+            "mass": 0,
+            "friction": 0,
+            "restitution": 0,
+            "useGravity": false
+          },
+          "gameplay": {
+            "tag": "light",
+            "isPlayer": false,
+            "moveSpeed": 0,
+            "jumpForce": 0,
+            "pointsValue": 0,
+            "damageValue": 0
+          },
+          "logicBlocks": [],
+          "script": ""
+        }
+      ]
+    }
+  ]
+}
